@@ -24,7 +24,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
 
     // ADMIN ROUTES
-    Route::prefix('admin')->group(function () {
+    Route::prefix('admin')->middleware('role:admin')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard']);
         Route::get('/users', [AdminController::class, 'getUsers']);
         Route::get('/users/{id}', [AdminController::class, 'getUser']);
@@ -49,7 +49,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     });
 
     // OWNER ROUTES
-    Route::prefix('owner')->group(function () {
+    Route::prefix('owner')->middleware('role:owner')->group(function () {
         Route::get('/dashboard', [OwnerController::class, 'dashboard']);
         Route::get('/peternaks', [OwnerController::class, 'getPeternaks']);
         Route::get('/export/{farm_id}', [OwnerController::class, 'export']);
@@ -57,7 +57,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     });
 
     // PETERNAK ROUTES
-    Route::prefix('peternak')->group(function () {
+    Route::prefix('peternak')->middleware('role:peternak')->group(function () {
         Route::get('/dashboard', [PeternakController::class, 'dashboard']);
         Route::post('/reports', [PeternakController::class, 'submitReport']);
         Route::get('/profile', [PeternakController::class, 'getProfile']);
@@ -72,4 +72,5 @@ Route::middleware(['auth:sanctum'])->group(function () {
 use App\Http\Controllers\SimulationController; // <--- Jangan lupa import ini di paling atas
 
 // Route khusus simulasi
-Route::post('/simulation/iot', [SimulationController::class, 'storeManualIot']);
+Route::post('/simulation/iot', [SimulationController::class, 'storeManualIot'])
+    ->middleware(['auth:sanctum', 'role:admin']);

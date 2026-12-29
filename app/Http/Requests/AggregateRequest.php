@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\DataTransferObjects\AggregateRequestDto;
+use App\Models\Farm;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -11,11 +12,19 @@ use Illuminate\Foundation\Http\FormRequest;
 class AggregateRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
+     * Admin can see every farm; owners and peternaks only their own.
      */
     public function authorize(): bool
     {
-        return true;
+        $user = $this->user();
+        $farm = Farm::find($this->integer('farm_id'));
+
+        // An unknown farm is reported by the validation rules.
+        if ((int) $user->role_id === 1 || ! $farm) {
+            return true;
+        }
+
+        return in_array($user->user_id, [$farm->owner_id, $farm->peternak_id]);
     }
 
     /**
