@@ -288,10 +288,11 @@ Bot bakal polling terus dan kirim alert kalau ada data sensor yang lewat thresho
 
 ## Simulation Endpoint
 
-Buat testing tanpa hardware IoT. Kirim data sensor manual:
+Buat testing tanpa hardware IoT. Hanya bisa dipakai admin. Kirim data sensor manual:
 
 ```
 POST /api/simulation/iot
+Authorization: Bearer {token admin}
 Content-Type: application/json
 
 {
@@ -356,7 +357,8 @@ php artisan tinker             # REPL untuk debug
 
 ## Notes
 
-- Semua endpoint kecuali login & simulation butuh token Bearer
+- Semua endpoint kecuali login, forgot-password, dan guest-report butuh token Bearer
+- Endpoint `/admin`, `/owner`, dan `/peternak` hanya bisa diakses role masing-masing (selain itu 403)
 - Token didapat dari response login
 - Format: `Authorization: Bearer {token}`
 - Data IoT disini baru simulation endpoint
